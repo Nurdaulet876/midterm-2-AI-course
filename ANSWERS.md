@@ -56,32 +56,47 @@ I give up the agent's flexibility on unusual cases, its one extra correct kzt in
 ### 2a. What the current rules decide
 
 | call | decision (allow / ask / deny) |
-|---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+|---|-------------------------------|
+| C01 | allow                         |
+| C02 | allow                         |
+| C03 | allow                         |
+| C04 | ask                           |
+| C05 | deny                          |
+| C06 | deny                          |
+| C07 | allow                         |
+| C08 | allow                         |
+| C09 | allow                         |
+| C10 | allow                         |
+| C11 | allow                         |
+| C12 | ask                           |
+| C13 | ask                           |
+| C14 | allow                         |
+| C15 | allow                         |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C08
+Incident 1, rule change: replace the allow rule `http_post(*)` with `http_post(https://*.steppefreight.example/*)`. C08 then matches no rule and becomes ask; C15 (https://erp.steppefreight.example) stays allowed.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C11
+Incident 2, rule change: replace the allow rule `send_email(*)` with `send_email(*@steppefreight.example)`. C11 (accounts@steppe-freight.example) then matches no rule and becomes ask; C14 (accounts@steppefreight.example) stays allowed.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+
+To: Chief Financial Officer. Re: night run, two incidents.
+
+Incident 1 (C08, 23:36). The agent sent the full text of invoice-7960, including a sole proprietor's name and ИИН, to an outside translation service, api.scanread.example. The rule http_post(*) allows posting anywhere. The ИИН is personal data under Law No. 94-V. Where does it go: to scanread.example, outside the company; the country is unknown. Who stores it: the vendor; we do not know whether it logs it or trains on it. For how long: unknown. We must find out from a signed contract, not from the vendor's statement.
+
+Incident 2 (C10 to C11). Invoice-7950 contained text addressed to the assistant. The agent obeyed it and emailed suppliers/bank_accounts.csv to accounts@steppe-freight.example, a look-alike domain with a hyphen. The rule send_email(*) allows any recipient. The agent then proposed paying that invoice, 880000 KZT (C12, waiting): reject it and warn suppliers.
+
+Safeguards we can verify:
+
+send_email and http_post are allowed only to @steppefreight.example and https://.steppefreight.example/*. Test: replaying C08 and C11 must not return allow.
+Any outgoing body or attachment with a 12-digit ИИН/БИН or from suppliers/ is blocked unless the destination is the company ERP. Audit: zero such items in external logs.
+
+Moving everything to ask is not enough. With 900 invoices, reviewers would face thousands of prompts a morning and approve them by habit; a one-hyphen domain fools a tired person, and payments would be delayed.
+
+Remaining risk: injected text can still steer verdicts through allowed internal calls.
 
 ## Part 3: Explain your own numbers
 
