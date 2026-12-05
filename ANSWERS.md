@@ -10,7 +10,10 @@ Fingerprint: 7d5bb043
 
 ## AI-use declaration
 
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
+AI tools that were used:
+ChatGPT - to get full translation into Russian and to make the instruction more simple for understanding.
+
+Claude - to calculating the values by formulas (Part 1 and some places in Part 3) and also to get the hints for checking the correctness of the calculation results (Part 1). 
 
 ## Part 1: Agent or workflow?
 
@@ -102,25 +105,25 @@ Remaining risk: injected text can still steer verdicts through allowed internal 
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 2.8304
+Why (at most 40 words): More thinking is billed as output tokens: here 3.15 times the tokens for only 7 more points. Overthinking can even lower accuracy, so measure before raising the budget.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 12600
+Why (at most 40 words): Only descriptions load at start; a body loads when used. In an agent, every step resends the whole history, so 12600 unused tokens would be paid again at every step and crowd the context.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1294.4
+Why (at most 40 words): G_0 = 600 + 0.8(-300) + 0.64(500) + 0.512(1200). With γ = 0 the agent cares only about the next reward. A business would then skip any investment that pays later, like a discount that keeps a customer.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -420000
+Why (at most 40 words): The reward prefers fast (500 > 130 closed): 400 * 200 − 100 * 5000. Better reward: +200 per correct close, −5000 per wrong one. Gaming: closing only easy invoices, or fooling a weak correctness check.
 
 ### Q5
 
-Number:
-Why (at most 40 words):
+Number: 165375
+Why (at most 40 words): 25 * 9 * 5 * 7 * 7 = 55125 states, times 3 actions. A function generalises between similar states and needs fewer weights. Risk: wrong generalisation, and instability when combined with bootstrapping and off-policy learning (deadly triad).
